@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+/**
+ * Палитра. Кабинет для оптовых закупок — тут не нужен яркий маркетинговый
+ * цвет, нужен спокойный документ, в котором легко читаются цифры.
+ * Поэтому: холодный графит как основа, один акцент (индиго) на действия
+ * и янтарный строго на «требуется ваше внимание». Третьего цвета нет.
+ */
+@theme {
+  --color-ink-900: #0f172a;
+  --color-ink-700: #334155;
+  --color-ink-500: #64748b;
+  --color-ink-400: #94a3b8;
+  --color-ink-200: #e2e8f0;
+  --color-ink-100: #eef2f7;
+  --color-ink-50: #f6f8fb;
+
+  --color-accent-700: #3730a3;
+  --color-accent-600: #4338ca;
+  --color-accent-500: #4f46e5;
+  --color-accent-100: #e0e7ff;
+  --color-accent-50: #eef2ff;
+
+  --color-warn-700: #92400e;
+  --color-warn-600: #b45309;
+  --color-warn-200: #fde68a;
+  --color-warn-50: #fffbeb;
+
+  --color-ok-700: #15803d;
+  --color-ok-600: #16a34a;
+  --color-ok-100: #dcfce7;
+  --color-ok-50: #f0fdf4;
+
+  --radius-card: 14px;
+  --radius-inner: 8px;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--color-ink-50);
+  color: var(--color-ink-900);
+}
+
+/* Все меняющиеся числа — на табличных цифрах, иначе итог дёргается
+   при переключении состояний и колонки в таблице не выстраиваются. */
+.nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd,
+.pretty {
+  text-wrap: pretty;
+}
+
+/* Появление карточек при смене состояния: заметно, что интерфейс
+   перерисовался, но без цирка. Исчезновения нет — это переход по ссылке. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+  }
+}
+
+/* Тактильное нажатие для кнопок и сегментов переключателя.
+   Перечисляем свойства явно: transition: all ломается на любом новом свойстве. */
+.tactile {
+  transition-property: transform, background-color, border-color, box-shadow, color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.tactile:active {
+  transform: scale(0.97);
+}
+
+/* Многослойная мягкая тень: лежит и на белом, и на сером фоне. */
+.card-shadow {
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.lift-shadow {
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.05),
+    0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+/* Переключатель демо-состояний на узком экране прокручивается вбок.
+   Системная полоса прокрутки там занимает половину высоты полосы
+   и выглядит как ошибка вёрстки — убираем, жест остаётся. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
