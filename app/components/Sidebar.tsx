@@ -92,7 +92,7 @@ function TotalsCard({ view }: { view: RequestView }) {
 function InvoiceCard({ view }: { view: RequestView }) {
   const payment = PAYMENT_META[view.payment];
 
-  if (!view.invoice.issued) {
+  if (view.invoice === null) {
     return (
       <Card className="p-5">
         <CardTitle>Счёт</CardTitle>

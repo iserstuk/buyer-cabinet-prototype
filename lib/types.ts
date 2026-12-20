@@ -112,12 +112,15 @@ export type RequestView = {
     /** true — в заявке есть неподобранные позиции, итог ещё вырастет. */
     isPreliminary: boolean;
   };
+  /**
+   * Счёт. null — ещё не выставлен. Именно null, а не объект с флагом:
+   * пока счёта нет, у него нет ни номера, ни ссылки, и JSON не должен
+   * предлагать скачать документ, которого не существует.
+   */
   invoice: {
     number: string;
-    /** Ссылка на скачивание PDF. null — счёта ещё нет. */
     downloadUrl: string;
-    issued: boolean;
-  };
+  } | null;
   action: BuyerAction | null;
   /** Пояснение к текущему состоянию, одной фразой, языком покупателя. */
   headline: string;

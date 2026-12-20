@@ -1,5 +1,5 @@
 import raw from "./data/order.json";
-import { PAYMENT_META, resolveDemoState } from "./statuses";
+import { resolveDemoState } from "./statuses";
 import type {
   BuyerAction,
   RawItem,
@@ -133,20 +133,16 @@ export function getRequestView(stateKey?: string | null): RequestView {
       matchedKopecks,
       isPreliminary: pending > 0,
     },
-    invoice: {
-      number: order.invoice.number,
-      downloadUrl: `/api/requests/${order.number}/invoice`,
-      issued: state.issueInvoice,
-    },
+    invoice: state.issueInvoice
+      ? {
+          number: order.invoice.number,
+          downloadUrl: `/api/requests/${order.number}/invoice`,
+        }
+      : null,
     action: buildAction(state.payment, state.processing, pending),
     headline: state.headline,
     updatedAt: state.updatedAt,
   };
-}
-
-/** Подпись к статусу оплаты — вынесена, чтобы не дублировать в двух местах. */
-export function paymentMeta(view: RequestView) {
-  return PAYMENT_META[view.payment];
 }
 
 /**
