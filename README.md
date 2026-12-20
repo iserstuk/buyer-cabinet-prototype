@@ -4,8 +4,8 @@
 видит, что происходит с его заявкой, какие товары под неё подобраны, сколько это
 стоит и что от него требуется, и может скачать счёт.
 
-- **Демо:** https://DEMO-URL
-- **Исходный код:** https://REPO-URL
+- **Демо:** https://buyer-cabinet-prototype.vercel.app
+- **Исходный код:** https://github.com/iserstuk/buyer-cabinet-prototype
 - Заявка открывается сразу, без авторизации: `/` перенаправляет на `/requests/853933`.
 
 ---
@@ -154,7 +154,7 @@ preparing_shipment` — по факту поступления денег, то 
 действие. Неизвестный номер — `404`.
 
 ```sh
-curl https://DEMO-URL/api/requests/853933?state=paid
+curl https://buyer-cabinet-prototype.vercel.app/api/requests/853933?state=paid
 ```
 
 ### `GET /api/requests/:number/invoice`
@@ -222,8 +222,8 @@ curl https://DEMO-URL/api/requests/853933?state=paid
 Нужен Node.js 20 или новее.
 
 ```sh
-git clone https://REPO-URL
-cd plazma-cabinet
+git clone https://github.com/iserstuk/buyer-cabinet-prototype
+cd buyer-cabinet-prototype
 npm install
 npm run dev
 ```
